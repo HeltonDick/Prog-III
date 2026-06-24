@@ -1,0 +1,58 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <div class="columns">
+          <div class="column">
+            <h2 class="title is-4">Atividades</h2>
+          </div>
+          <div class="column is-narrow">
+            <a href="{{ path_for('activity.create') }}" class="button is-primary">
+              Nova atividade
+            </a>
+          </div>
+        </div>
+
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Descrição</th>
+              <th>Criado em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for activity in activities %}
+            <tr>
+              <td>{{ activity.id }}</td>
+              <td>{{ activity.name }}</td>
+              <td>{{ activity.description | raw }}</td>
+              <td>{{ activity.created_at }}</td>
+              <td>
+                <a href="{{ path_for('activity.edit', {'id': activity.id}) }}" class="button is-small is-info">
+                  Editar
+                </a>
+                <a href="{{ path_for('activity.delete') }}?id={{ activity.id }}" class="button is-small is-danger"
+                   onclick="return confirm('Deseja excluir a Atividade {{ activity.name }}?')">
+                  Excluir
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <div class="alert alert-info has-text-centered" role="alert">
+              Nenhuma atividade cadastrada!
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "components/notifications.twig" %}
+</section>
+{% endblock %}

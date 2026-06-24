@@ -1,0 +1,238 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <form action="{{ path_for('volunteer.create') }}" method="POST">
+
+        <div class="field is-horizontal">
+          <div class="field-label is-normal">
+            <label class="label">Selecionar atividade</label>
+          </div>
+
+          <div class="field-body">
+            <div class="field">
+              <div class="control has-icons-left">
+                <div class="select is-medium is-fullwidth">
+                  <select name="activityid">
+                    <option value="">Selecione uma Atividade...</option>
+
+                    {% for activity in activities  %}
+                      <option value="{{ activity.id }}">
+                        {{ activity.name }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <span class="icon is-small is-left">
+                  <i class="fas fa-tags"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Quandtidade de vagas</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" value="{{ volunteer.vacancies }}" type="number" name="vacancies" 
+                    placeholder="Quantas vagas terão disponiveis?">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        <div class="field is-horizontal">
+          <div class="field-label is-normal">
+            <label class="label">Selecionar Instituição</label>
+          </div>
+
+          <div class="field-body">
+            <div class="field">
+              <div class="control has-icons-left">
+                <div class="select is-medium is-fullwidth">
+                  <select name="institutionid">
+                    <option value="">Selecione uma Instituição...</option>
+
+                    {% for institution in institutions  %}
+                      <option value="{{ institution.id }}">
+                        {{ institution.name }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <span class="icon is-small is-left">
+                  <i class="fas fa-tags"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field is-horizontal">
+            <div class="field-label is-normal">
+                <label class="label">Data</label>
+            </div>
+
+            <div class="field-body">
+                <div class="field">
+                <p class="control is-expanded has-icons-left">
+                    <input
+                    class="input is-medium" type="date" name="startday"
+                    value="{{ volunteer.startday }}">
+
+                    <span class="icon is-small is-left">
+                    <i class="fas fa-calendar-alt"></i>
+                    </span>
+                </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="field is-horizontal">
+            <div class="field-label is-normal">
+                <label class="label">Hora</label>
+            </div>
+
+            <div class="field-body">
+                <div class="field">
+                <p class="control is-expanded has-icons-left">
+                    <input class="input is-medium" type="time"
+                    name="starthour" value="{{ volunteer.starthour }}">
+
+                    <span class="icon is-small is-left">
+                        <i class="fas fa-clock"></i>
+                    </span>
+                </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="field is-horizontal">
+            <div class="field-label is-normal">
+                <label class="label">Hora de Término</label>
+            </div>
+
+            <div class="field-body">
+                <div class="field">
+                <p class="control is-expanded has-icons-left">
+                    <input class="input is-medium" type="time" name="endhour"
+                    value="{{ volunteer.endhour }}">
+
+                    <span class="icon is-small is-left">
+                        <i class="fas fa-clock"></i>
+                    </span>
+                </p>
+                </div>
+            </div>
+        </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Nome da Cidade</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="city" 
+                    placeholder="Insira o nome da cidade" value="{{ address.city }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Bairro</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="district" 
+                    placeholder="Insira o nome do bairro" value="{{ address.district }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Rua</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="street" 
+                    placeholder="Insira o nome da rua" value="{{ address.street }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Número</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="number" 
+                    placeholder="Insira o número da casa" value="{{ address.number }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label">
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <div class="control">
+                  <button type="submit" class="button is-primary is-medium is-pulled-right">
+                    Criar nova Instituição
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% include 'components/notifications.twig' %}
+{% endblock %}
+
+{% block js %}
+  <script>
+    $(document).ready(function() {
+        $('#summernote').summernote({
+          lang: 'pt-BR',
+          height: 300
+        });
+    });
+  </script>
+{% endblock %}

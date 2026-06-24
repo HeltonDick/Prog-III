@@ -1,0 +1,62 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <div class="columns">
+          <div class="column">
+            <h2 class="title is-4">Endereços</h2>
+          </div>
+          <div class="column is-narrow">
+            <a href="{{ path_for('address.create') }}" class="button is-primary">
+              Nova Endereço
+            </a>
+          </div>
+        </div>
+
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cidade</th>
+              <th>Bairro</th>
+              <th>Rua</th>
+              <th>Numero</th>
+              <th>Criado em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for address in addresses %}
+            <tr>
+              <td>{{ address.id }}</td>
+              <td>{{ address.city }}</td>
+              <td>{{ address.district }}</td>
+              <td>{{ address.street }}</td>
+              <td>{{ address.number }}</td>
+              <td>{{ address.created_at }}</td>
+              <td>
+                <a href="{{ path_for('address.edit', {'id': address.id}) }}" class="button is-small is-info">
+                  Editar
+                </a>
+                <a href="{{ path_for('address.delete') }}?id={{ address.id }}" class="button is-small is-danger"
+                   onclick="return confirm('Deseja excluir o Endereço {{ address.number }}?')">
+                  Excluir
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <div class="alert alert-info has-text-centered" role="alert">
+              Nenhuma Endereço cadastrado!
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "components/notifications.twig" %}
+</section>
+{% endblock %}

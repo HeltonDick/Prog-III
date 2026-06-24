@@ -1,0 +1,109 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <div class="columns">
+          <div class="column">
+            <h2 class="title is-4">Atividades Voluntarias</h2>
+          </div>
+          <div class="column is-narrow">
+            <a href="{{ path_for('volunteer.create') }}" class="button is-primary">
+              Criar nova inscrição
+            </a>
+          </div>
+        </div>
+
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Atividade</th>
+              <th>Vagas</th>
+              <th>Instituição</th>
+              <th>Data</th>
+              <th>Hora inicial</th>
+              <th>Hora final</th>
+              <th>Endereço</th>
+              <th>Ações</th>
+              <th>Inscrever-se</th>
+              <th>Participantes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for volunteer in Volunteers %}
+            <tr>
+              <td>{{ volunteer.id }}</td>
+              <td>{{ volunteer.activity.name }}</td>
+              <td>{{ volunteer.vacancies }}</td>
+              <td>{{ volunteer.institution.name }}</td>
+              <td>{{ volunteer.startday }}</td>
+              <td>{{ volunteer.starthour }}</td>
+              <td>{{ volunteer.endhour }}</td>
+              <td>{{ volunteer.address.street }}</td>
+              <td>
+                <a href="{{ path_for('volunteer.edit', {'id': volunteer.id}) }}" class="button is-small is-info">
+                  Editar
+                </a>
+                <a href="{{ path_for('volunteer.delete') }}?id={{ volunteer.id }}" class="button is-small is-danger"
+                   onclick="return confirm('Deseja excluir a Atividade {{ volunteer.activity.name }}?')">
+                  Excluir
+                </a>
+              </td>
+              <td>
+              <form action="{{ path_for('volunteer.subscribe', {'id': volunteer.id}) }}" method="POST">
+                  <button class="button is-success is-small"
+                      {% if volunteer.vacancies == 0 %}
+                          disabled
+                      {% endif %}>
+
+                      {% if volunteer.vacancies == 0 %}
+                          Sem vagas
+                      {% else %}
+                          Voluntariar-se
+                      {% endif %}
+                  </button>
+              </form>
+          </td>
+          <td>
+            {% if volunteer.users|length > 0 %}
+
+            <details>
+                <summary class="button is-small is-link is-light">
+                    Ver inscritos ({{ volunteer.users|length }})
+                </summary>
+
+                <div class="mt-2">
+                    {% for user in volunteer.users %}
+                        <div class="tag is-info mb-1">
+                            {{ user.username }}
+                        </div>
+                        <br>
+                    {% endfor %}
+                </div>
+            </details>
+
+            {% else %}
+
+            <span class="tag is-light">
+                Nenhum inscrito
+            </span>
+
+            {% endif %}                                                   
+          </td>
+            </tr>
+            {% else %}
+            <div class="alert alert-info has-text-centered" role="alert">
+              Nenhuma atividade cadastrada!
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "components/notifications.twig" %}
+</section>
+{% endblock %}

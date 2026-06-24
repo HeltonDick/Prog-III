@@ -1,0 +1,115 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+
+<section class="articles">
+<div class="column is-10 is-offset-1">
+
+<section class="hero is-info is-bold is-small promo-block">
+    <div class="hero-body">
+        <div class="container">
+            <h1 class="title">
+                Controle de Atividades Voluntárias
+            </h1>
+            <span class="tag is-black is-medium is-rounded">
+                Encontre oportunidades, participe de ações sociais e faça a diferença na comunidade.
+            </span>
+        </div>
+    </div>
+</section>
+
+{% for volunteer in volunteers %}
+<div class="card article">
+    <div class="card-content">
+        <div class="media">
+            <div class="media-content">
+                <h2 class="title is-4">
+                    {{ volunteer.activity.name }}
+                </h2>
+
+                <p class="subtitle is-6">
+                    {{ volunteer.institution.name }}
+                </p>
+            </div>
+        </div>
+
+        <div class="content">
+            <p><strong>Data:</strong>
+                {{ volunteer.startday }}
+            </p>
+
+            <p>
+                <strong>Horário:</strong>
+                {{ volunteer.starthour }}
+                às
+                {{ volunteer.endhour }}
+            </p>
+
+            <p><strong>Local:</strong>
+                {{ volunteer.address.street }},
+                {{ volunteer.address.number }}
+                <br>
+                {{ volunteer.address.district }}
+                -
+                {{ volunteer.address.city }}
+            </p>
+
+            <p><strong>Descrição:</strong>
+                {{ volunteer.activity.description | raw }}
+            </p>
+            <p>
+                <strong>Vagas disponíveis:</strong>
+                <span class="tag is-success">
+                    {{ volunteer.vacancies }}
+                </span>
+            </p>
+        </div>
+
+        <hr>
+
+        <div class="level">
+            <div class="level-left">
+                <details>
+                    <summary class="button is-light">
+                        Ver inscritos ({{ volunteer.users|length }})
+                    </summary>
+                    <div style="margin-top:10px;">
+                        {% for user in volunteer.users %}
+                            <span class="tag is-info">
+                                {{ user.username }}
+                            </span>
+                        {% else %} 
+                            <span class="tag is-warning">
+                                Nenhum inscrito
+                            </span>
+                        {% endfor %}
+                    </div>
+                </details>
+            </div>
+            <div class="level-right">
+                {% if volunteer.vacancies > 0 %}
+                    <form method="POST"
+                          action="{{ path_for('volunteer.subscribe', {'id': volunteer.id}) }}">
+                        <button class="button is-primary">
+                            Quero ser voluntário
+                        </button>
+                    </form>
+                {% else %}
+                    <button class="button is-danger" disabled>
+                        Vagas esgotadas
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="notification is-warning">
+    Nenhuma atividade voluntária disponível no momento.
+</div>
+{% endfor %}
+
+</div>
+</section>
+
+{% endblock %}

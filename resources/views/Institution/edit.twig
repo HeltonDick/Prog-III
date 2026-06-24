@@ -1,0 +1,158 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <form action="{{ path_for('institution.edit', {'id': institution.id}) }}" method="POST">
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Nome da Instituição</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" {{ institution.name }} type="text" name="name" 
+                    placeholder="">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">CNPJ da Instituição</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" {{ institution.cnpj }} type="text" name="cnpj" 
+                    placeholder="">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Descrição da Instituição</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <div class="control">
+                  <textarea id="summernote" name="description" class="">{{ institution.description }}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Nome da Cidade</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="city" 
+                    placeholder="" value="{{ address.city }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Bairro</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="district" 
+                    placeholder="" value="{{ address.district }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Rua</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="street" 
+                    placeholder="" value="{{ address.street }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Número</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="number" 
+                    placeholder="" value="{{ address.number }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label">
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <div class="control">
+                  <button type="submit" class="button is-primary is-medium is-pulled-right">
+                    Atualizar
+                  </button>
+                  <a href="{{ path_for('institution.index') }}" class="button is-medium is-pulled-right" style="margin-right: 8px;">
+                    Cancelar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% include "components/notifications.twig" %}
+</section>
+{% endblock %}
+
+{% block js %}
+  <script>
+    $(document).ready(function() {
+        $('#summernote').summernote({
+          lang: 'pt-BR',
+          height: 300
+        });
+    });
+  </script>
+{% endblock %}

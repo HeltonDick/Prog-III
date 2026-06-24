@@ -1,0 +1,68 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <div class="columns">
+          <div class="column">
+            <h2 class="title is-4">Instituições</h2>
+          </div>
+          <div class="column is-narrow">
+            <a href="{{ path_for('institution.create') }}" class="button is-primary">
+              Nova Instituição
+            </a>
+          </div>
+        </div>
+
+        <table class="table is-fullwidth is-striped is-hoverable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>cnpj</th>
+              <th>Descrição</th>
+              <th>Cidade</th>
+              <th>Rua</th>
+              <th>Número</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for institution in institutions %}
+            <tr>
+              <td>{{ institution.id }}</td>
+              <td>{{ institution.name }}</td>
+              <td>{{ institution.cnpj }}</td>
+              <td>{{ institution.description | raw }}</td>
+              <!---->
+              <td>{{ institution.address.street }}</td>
+              <td>{{ institution.address.city }}</td>
+              <td>{{ institution.address.number }}</td>
+              
+              <!---->
+              <td>{{ institution.created_at }}</td>
+              <td>
+                <a href="{{ path_for('institution.edit', {'id': institution.id}) }}" class="button is-small is-info">
+                  Editar
+                </a>
+                <a href="{{ path_for('institution.delete') }}?id={{ institution.id }}" class="button is-small is-danger"
+                   onclick="return confirm('Deseja excluir a instituição {{ institution.number }}?')">
+                  Excluir
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <div class="alert alert-info has-text-centered" role="alert">
+              Nenhuma Instituição cadastrada!
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% include "components/notifications.twig" %}
+</section>
+{% endblock %}

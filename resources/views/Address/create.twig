@@ -1,0 +1,107 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+<section class="articles">
+  <div class="column is-12">
+    <div class="card article">
+      <div class="card-content">
+        <form action="{{ path_for('address.create') }}" method="POST">
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Nome da Cidade</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="city" 
+                    placeholder="Insira o nome da cidade" value="{{ address.city }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Bairro</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="district" 
+                    placeholder="Insira o bairro" value="{{ address.district }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Rua</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="street" 
+                    placeholder="Insira a rua" value="{{ address.street }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label is-normal">
+              <label class="label">Número</label>
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <p class="control is-expanded has-icons-left">
+                  <input class="input is-medium" type="text" name="number" 
+                    placeholder="Insira o número da casa" value="{{ address.number }}">
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-heading"></i>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field is-horizontal">
+            <div class="field-label">
+            </div>
+            <div class="field-body">
+              <div class="field">
+                <div class="control">
+                  <button type="submit" class="button is-primary is-medium is-pulled-right">
+                    Criar nova Endereço
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% include 'components/notifications.twig' %}
+{% endblock %}
+
+{% block js %}
+  <script>
+    $(document).ready(function() {
+        $('#summernote').summernote({
+          lang: 'pt-BR',
+          height: 300
+        });
+    });
+  </script>
+{% endblock %}

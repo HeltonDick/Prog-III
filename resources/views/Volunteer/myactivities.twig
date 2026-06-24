@@ -1,0 +1,65 @@
+{% extends 'layouts/base.twig' %}
+
+{% block content %}
+
+<section class="articles">
+
+    <div class="column is-10 is-offset-1">
+
+        <h1 class="title has-text-centered">
+            Minhas Atividades
+        </h1>
+        {% for volunteer in volunteers %}
+        <div class="card article">
+            <div class="card-content">
+                <h2 class="title is-4">
+                    {{ volunteer.activity.name }}
+                </h2>
+                <p class="subtitle is-6">
+                    <b>Ofertado pela intituição:</b> {{ volunteer.institution.name }}
+                </p>
+                <div class="content">
+                    <p>
+                        <strong>Data:</strong>
+                        {{ volunteer.startday }}
+                    </p>
+                    <p>
+                        <strong>Horário:</strong>
+                        {{ volunteer.starthour }}
+                        às
+                        {{ volunteer.endhour }}
+                    </p>
+                    <p>
+                        <strong>Local:</strong><br>
+                        {{ volunteer.address.street }},
+                        {{ volunteer.address.number }}<br>
+                        {{ volunteer.address.district }}
+                        -
+                        {{ volunteer.address.city }}
+                    </p>
+
+                    <p>
+                        <strong>Descrição:</strong><br>
+                        {{ volunteer.activity.description | raw }}
+                    </p>
+                </div>
+
+                <div class="has-text-right">
+                    <span class="tag is-success is-medium">
+                        Inscrito
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="notification is-warning">
+            Você ainda não está inscrito em nenhuma atividade.
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% include "components/notifications.twig" %}
+
+{% endblock %}

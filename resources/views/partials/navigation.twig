@@ -1,0 +1,67 @@
+{% block content %}
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../">
+        <img src="{{ base_url() }}/uploads/volunteering_icon.png" alt="Logo">
+      </a>
+      <a class="navbar-item" href="../">
+        {{ user.name }}
+      </a>
+      <span class="navbar-burger burger" data-target="navbarMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </div>
+    <div id="navbarMenu" class="navbar-menu">
+      <div class="navbar-end">
+        <a href="{{ path_for('home') }}" class="navbar-item is-active">
+          Home
+        </a>
+        {% if not auth.check %}
+        <a href="{{ path_for('auth.login') }}" class="navbar-item is-active">
+          Login
+        </a>
+        <a href="{{ path_for('auth.register') }}" class="navbar-item is-active">
+          Registrar
+        </a>
+        {% else %}
+          <div class="navbar-item has-dropdown is-hoverable">
+            <a class="navbar-link">
+              Drop Down de Interações
+            </a>
+            <div class="navbar-dropdown">
+              <a class="navbar-item" href=" {{ path_for('user.avatar') }}">
+                Avatar
+              </a>
+              <a class="navbar-item" href="{{ path_for('post.create') }}">
+                Criar Post
+              </a>
+              <a class="navbar-item" href="{{ path_for('activity.index') }}">
+                  Criar Atividades
+              </a>
+              <a class="navbar-item" href="{{ path_for('institution.index') }}">
+                  Criar Instituição
+              </a>
+              <a class="navbar-item" href="{{ path_for('address.index') }}">
+                  Criar Endereço
+              </a>
+              <a class="navbar-item" href="{{ path_for('volunteer.index') }}">
+                  Criar Atividade voluntaria
+              </a>
+              <a class="navbar-item" href="{{ path_for('volunteer.myactivities') }}">
+                  Minhas atividades inscritas
+              </a>
+              <hr class="navbar-divider">
+              <a class="navbar-item" href=" {{ path_for('auth.logout') }}">
+                Sair
+              </a>
+            </div>
+          </div>    
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+{% endblock %}
